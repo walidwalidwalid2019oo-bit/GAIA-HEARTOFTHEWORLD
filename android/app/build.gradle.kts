@@ -15,6 +15,17 @@ android {
         versionName = "11.0-demo"
     }
 
+    // Keep Java and Kotlin bytecode targets aligned. Without this, AGP
+    // defaults Java to 1.8 while Kotlin compiles to 17 and the APK build fails.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
     sourceSets {
         getByName("main") {
             // Package the existing mobile-first website inside the APK.

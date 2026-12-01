@@ -26,3 +26,31 @@
 .backend-status{font:9px 'DM Mono';letter-spacing:1px;color:var(--gold);margin:4px 0}
 .backend-connect-controls>small{font-size:9px;line-height:1.6;color:#71877e}
 @media(max-width:700px){.backend-connect{margin-top:25px;padding:25px 18px;grid-template-columns:1fr}.backend-url-row{flex-direction:column}.backend-url-row .btn{justify-content:center}}
+
+
+/* V11 command-core polish: a living energy core with motion-safe fallbacks. */
+.core-visual{isolation:isolate;perspective:900px}
+.core-visual::before{content:"";position:absolute;width:min(72vw,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(145,103,255,.28),rgba(91,53,174,.13) 38%,transparent 70%);filter:blur(18px);animation:gaiaNebulaPulse 5.5s ease-in-out infinite;pointer-events:none}
+.core-rings{position:relative;border-color:rgba(207,184,255,.9);background:radial-gradient(circle at 35% 27%,#f1e7ff 0 1.2%,#c4a7ff 3%,#8b5de0 8%,#45217f 22%,#1a1238 48%,#090b18 74%);box-shadow:0 0 22px rgba(193,157,255,.55),0 0 72px rgba(119,75,219,.34),inset 0 0 42px rgba(218,197,255,.18);animation:gaiaCorePulse 5s ease-in-out infinite}
+.core-rings::before,.core-rings::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.core-rings::before{inset:-13px;border:1px solid rgba(190,158,255,.7);box-shadow:0 0 24px rgba(150,112,255,.3),inset 0 0 20px rgba(150,112,255,.12);animation:gaiaHaloSpin 18s linear infinite}
+.core-rings::after{inset:18px;border:1px solid rgba(227,211,255,.25);box-shadow:inset 0 0 28px rgba(169,130,255,.2)}
+.core-glyph,.core-word,.core-sub{position:relative;z-index:1}
+.core-glyph{color:#f0e5ff;text-shadow:0 0 10px #fff,0 0 28px #b18cff,0 0 48px #8751df}
+.core-word{color:#f4edff;text-shadow:0 0 18px rgba(190,158,255,.7)}
+.orbit-one{animation:gaiaOrbitOne 34s linear infinite}
+.orbit-two{animation:gaiaOrbitTwo 43s linear infinite}
+.orbit-three{animation:gaiaOrbitThree 56s linear infinite}
+.spark{animation:gaiaSpark 3.4s ease-in-out infinite}
+.spark-two{animation-delay:-1.1s}
+.spark-three{animation-delay:-2.2s}
+.node:focus-visible,.ai-card:focus-visible,.menu-toggle:focus-visible,nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@keyframes gaiaCorePulse{0%,100%{filter:brightness(.94) saturate(1)}50%{filter:brightness(1.18) saturate(1.16)}}
+@keyframes gaiaNebulaPulse{0%,100%{opacity:.58;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes gaiaHaloSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes gaiaOrbitOne{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
+@keyframes gaiaOrbitTwo{from{transform:rotate(55deg)}to{transform:rotate(415deg)}}
+@keyframes gaiaOrbitThree{from{transform:rotate(65deg)}to{transform:rotate(425deg)}}
+@keyframes gaiaSpark{0%,100%{opacity:.38;transform:scale(.75)}50%{opacity:1;transform:scale(1.5)}}
+@media(max-width:600px){.core-visual{height:350px}.orbit-one{width:260px;height:260px}.orbit-two{width:320px;height:190px}.orbit-three{height:320px;width:225px}.core-rings{width:185px;height:185px}}
+@media(prefers-reduced-motion:reduce){.core-visual::before,.core-rings,.core-rings::before,.orbit-one,.orbit-two,.orbit-three,.spark{animation:none!important}.node,.btn{transition:none}}
