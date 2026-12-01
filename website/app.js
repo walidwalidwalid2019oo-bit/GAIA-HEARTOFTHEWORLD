@@ -14,7 +14,11 @@ const AIs = [
 const $ = id => document.getElementById(id);
 function showAI(id){
  const ai=AIs.find(x=>x.id===id); if(!ai)return;
- document.querySelectorAll(".node").forEach(n=>n.classList.toggle("selected",n.dataset.ai===id));
+ document.querySelectorAll(".node").forEach(n=>{
+  const selected=n.dataset.ai===id;
+  n.classList.toggle("selected",selected);
+  n.setAttribute("aria-pressed",String(selected));
+});
  $("profileSymbol").textContent=ai.symbol;$("profileSymbol").style.color=ai.color;$("profileSymbol").style.textShadow="0 0 25px "+ai.color;
  $("profileKicker").textContent=ai.role;$("profileName").textContent=ai.name;$("profileDescription").textContent=ai.description;$("profileColor").textContent=ai.colorName;
  $("profileCapabilities").innerHTML=ai.capabilities.map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
@@ -23,8 +27,14 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 $("rosterGrid").innerHTML=AIs.map((ai,i)=>`<article class="ai-card" data-ai-card="${ai.id}" style="--accent:${ai.color}" tabindex="0" role="button" aria-label="View ${ai.name} subsystem profile"><span class="card-number">AI / 0${i+1}</span><div class="card-symbol">${ai.symbol}</div><h3>${ai.name}</h3><div class="card-role">${ai.role}</div><p>${ai.summary}</p></article>`).join("");
 document.querySelectorAll(".node").forEach(n=>n.addEventListener("click",()=>showAI(n.dataset.ai)));
 document.querySelectorAll("[data-ai-card]").forEach(c=>{const open=()=>{showAI(c.dataset.aiCard);$("network").scrollIntoView({behavior:"smooth"});};c.addEventListener("click",open);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
-$("menuToggle").addEventListener("click",()=>$("nav").classList.toggle("open"));
-document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>$("nav").classList.remove("open")));
+$("menuToggle").addEventListener("click",()=>{
+ const open=$("nav").classList.toggle("open");
+ $("menuToggle").setAttribute("aria-expanded",String(open));
+});
+document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>{
+ $("nav").classList.remove("open");
+ $("menuToggle").setAttribute("aria-expanded","false");
+}));
 $("forgeForm").addEventListener("submit",e=>{
  e.preventDefault();
  const name=$("aiName").value.trim().toUpperCase(),purpose=$("aiPurpose").value.trim(),color=$("aiColor").value;
