@@ -2,7 +2,7 @@ name: GAIA Android APK
 
 on:
   push:
-    branches: ["gaia-v11-android-apk"]
+    branches: ["gaia-v11-android-apk", "design/gaia-v11-purple-cosmic-ui"]
   pull_request:
     branches: ["main"]
     paths:
